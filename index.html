@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gacha Face Picker v6.9 — Ecchi Manhwa Faces</title>
+<title>Gacha Face Picker v7.0 — Ecchi Manhwa Faces</title>
 <style>
 :root{--bg:#1b1630;--card:#2a2347;--ink:#f3eefc;--mut:#a79cc8;--acc:#ff5fa8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -146,7 +146,7 @@ const FRONT=p=>[p[0]*.95+27*Math.sqrt(Math.max(0,1-(p[0]/104)**2)),p[1]];   /* f
 let W=ID,HAIR_FULL=1,HAIR_LENGTH=1;
 const BEHIND=p=>[(p[0]*(p[0]<0?1:.86)-9)*HAIR_FULL,-132+(p[1]+132)*HAIR_LENGTH]; /* back hair, tails */
 const CROWN=p=>[(p[0]*.94+8)*HAIR_FULL,p[1]];                                /* buns, tufts on top */
-const SIDEW=p=>[(FRONT(p)[0]-(p[0]<0?7:8))*HAIR_FULL,-132+(p[1]+132)*HAIR_LENGTH];SIDEW.wk=[1.4,.7];
+const SIDEW=p=>[(FRONT(p)[0]-(p[0]<0?7:8))*HAIR_FULL,-132+(p[1]+132)*HAIR_LENGTH];SIDEW.wk=[1.55,1.05];FRONT.fat=1.3;BEHIND.fat=1.12;
 const using=(w,fn)=>{const o=W;W=w;try{return fn()}finally{W=o}};
 const warpD=(d,w)=>d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(_,a,b)=>pt(w([+a,+b])));
 /* eyes, brows, cheeks: move and foreshorten each side as a unit (-1 near, 1 far) */
@@ -155,7 +155,8 @@ const onSide=(g,s,at,fn,to=EYE_X[s],k=EYE_K[s])=>{g.save();g.translate(to,0);g.s
 /* ---------- hair primitives ---------- */
 /* lock: spine root,c1,c2,tip; half-width w; tip half-width tw (0 = sharp) */
 function lock(p0,p1,p2,p3,w,tw=0,rw=.55){
- if(W.wk){const near=p0[0]<0;w*=W.wk[near?0:1];rw=Math.min(rw,.2)}
+ if(W.fat)w*=W.fat;
+  if(W.wk){const near=p0[0]<0;w*=W.wk[near?0:1];rw=Math.min(rw,.2)}
  [p0,p1,p2,p3]=[p0,p1,p2,p3].map(W);
  const n0=norm(p0,p1),n1=norm(p0,p2),n2=norm(p1,p3),n3=norm(p2,p3);
  const A=[add(p0,n0,w*rw),add(p1,n1,w),add(p2,n2,w*.82),add(p3,n3,tw)],B=[add(p3,n3,-tw),add(p2,n2,-w*.82),add(p1,n1,-w),add(p0,n0,-w*rw)];
@@ -172,21 +173,23 @@ const pair=(a,w,tw,rw)=>[ML(a,w,tw,rw),L(a,w,tw,rw)];
 function shape(d,sh){return{k:'shape',p:P(d),sh:sh?P(sh):null}}
 /* paint a group: union silhouette thick, inner edges thin and tapered */
 function paint(g,list,fill,T,o={}){
- if(!list.length)return;
- g.lineJoin='round';g.miterLimit=3;
- for(const it of list)strokeP(g,it.p,T.line,o.outline||5.4);
- for(const it of list){
-  fillP(g,it.p,fill);
-  if(it.sh)clipped(g,it.p,()=>fillP(g,it.sh,o.shadeCol||T.shadeFill));
-  if(it.k==='lock'){
-   ink(g,it.e1,0,1.7,.7,T.line);ink(g,it.e2,0,1.7,.7,T.line);
-   const[a,b,c,d]=it.sp;
-   if(it.w>17&&o.strands!==false){const n1=norm(a,c),k=-it.s*it.w*.38;
-    ink(g,[bz(a,b,c,d,.3),add(bz(a,b,c,d,.48),n1,k),add(bz(a,b,c,d,.64),n1,k*.9),bz(a,b,c,d,.86)],0,1.1,0,T.shade)}
-   if(o.rim&&it.sp[3][0]>40){const e=it.e1[3][0]+it.e1[1][0]>it.e2[3][0]+it.e2[1][0]?it.e1:it.e2;
-    const q=[.34,.5,.68,.84].map(t=>add(bz(...e,t),[-1,0],3.2));clipped(g,it.p,()=>ink(g,q,0,2.6,0,T.rim))}
-  }else if(it.k==='shape'&&it.lines)for(const c of it.lines)ink(g,c,0,1.4,0,T.line);
- }
+  if(!list.length)return;
+  g.lineJoin='round';g.lineCap='round';
+  for(const it of list)strokeP(g,it.p,T.line,(o.outline||5.4)*.82);
+  /* one shared light-to-dark wash, so overlapping locks read as a single mass */
+  const wash=g.createLinearGradient(0,-140,0,240);
+  wash.addColorStop(0,'rgba(255,255,255,.16)');wash.addColorStop(.22,'rgba(255,255,255,0)');
+  wash.addColorStop(.48,T.shade+'00');wash.addColorStop(1,T.shade+'a6');
+  list.forEach((it,i)=>{
+   fillP(g,it.p,fill);fillP(g,it.p,wash);
+   if(it.sh){g.globalAlpha=it.k==='lock'?.3:.6;clipped(g,it.p,()=>fillP(g,it.sh,o.shadeCol||T.shadeFill));g.globalAlpha=1}
+   if(it.k==='lock'){
+    const[a,b,c,d]=it.sp,e=i%2?it.e1:it.e2;
+    /* a single fine separation line toward the tip */
+    if(it.w>7){g.globalAlpha=.6;ink(g,[bz(...e,.45),bz(...e,.65),bz(...e,.83),e[3]],0,1.5,.3,T.line);g.globalAlpha=1}
+    if(it.w>15&&o.strands!==false&&i%2){g.globalAlpha=.55;ink(g,[bz(a,b,c,d,.4),bz(a,b,c,d,.55),bz(a,b,c,d,.72),bz(a,b,c,d,.88)],0,2.4,0,T.hi);g.globalAlpha=1}
+   }else if(it.lines)for(const c of it.lines)ink(g,c,0,1.3,0,T.line);
+  });
 }
 /* circle-ish mass (bun, puff) */
 function bun(x,y,rx,ry,swirl=1){
@@ -387,7 +390,7 @@ Object.assign(BANGS,{
  piecey:()=>[-64,-42,-18,6,30,52,70].map((x,i)=>l([x*.35,-124],[x*.9,-110],[x*1.08,-64],[x*.96+(i%2?10:-8),i%3?-20:-6],14,0))
 });
 Object.assign(SIDES,{
- tendril:()=>[...pair([[82,-70],[112,0],[78,90],[104,196]],6),...pair([[86,-50],[96,30],[92,60],[82,120]],4)],
+ tendril:()=>[...pair([[82,-70],[112,0],[78,90],[104,196]],9)],
  hush:()=>[...pair([[82,-82],[118,-30],[82,20],[122,52]],16),...pair([[86,-60],[108,30],[78,80],[112,130]],11)],
  ribbonlock:()=>[...pair([[84,-78],[130,-10],[62,50],[108,96]],12),...pair([[104,88],[140,130],[80,150],[104,200]],8)],
  goddess:()=>[...pair([[82,-82],[124,-10],[92,90],[112,230]],17),...pair([[86,-64],[100,20],[72,110],[92,200]],8)]
@@ -430,12 +433,12 @@ Object.assign(BACK,{
  curtainfall:()=>[base(214,104),...pair([[84,-34],[124,50],[118,150],[104,262]],31),...pair([[52,10],[88,120],[66,210],[54,276]],29)]
 });
 const M=(n,bang,side,back,x)=>H(n,bang,side,back,x);
-const bunTop=(y,r)=>({top:()=>[bun(4,y,r,r*.85,1),l([-18,y+22],[-44,y+20],[-58,y+44],[-54,y+74],6),l([26,y+18],[52,y+24],[60,y+46],[54,y+66],5)],tie:ties([8,y+r*.75,1.3]),tieW:CROWN});
+const bunTop=(y,r)=>({top:()=>[bun(4,y,r,r*.85,1),l([-18,y+22],[-44,y+20],[-58,y+44],[-54,y+74],6),l([26,y+18],[52,y+24],[60,y+46],[54,y+66],5)],});
 const clip=(x,y,r)=>({clip:[x,y,r]});
 Object.assign(STYLES,{
  leafcut:M('Leaf Cut','leaf','framing','layers'),
  scurl:M('S-Curl Glam','scurl','goddess','scurlback'),
- tasselbob:M('Tassel Bob','seethru','sideburn','tassel'),
+ tasselbob:M('Tassel Bob','seethru','sideburn','bob'),
  buildup:M('Build-up Bang Long','scurl','tendril','curtainfall'),
  inkfall:M('Sleek Inkfall','wispair','framing','curtainfall'),
  airylayers:M('Airy Face Layers','wispair','hush','layers'),
@@ -453,6 +456,12 @@ Object.assign(STYLES,{
 function claw(g,x,y,r,col){g.save();g.translate(x,y);g.rotate(r);const ln=mix(col,'#26062a',.65);
  for(let i=-2;i<=2;i++)ink(g,[[i*9,-4],[i*10,4],[i*10,12],[i*7,18]],7,6,2,ln);
  const p=P('M-27,0 C-22,-18 22,-18 27,0 C14,-5 -14,-5 -27,0Z');strokeP(g,p,ln,4);fillP(g,p,col);ink(g,[[-16,-8],[-6,-12],[4,-12],[12,-10]],0,3,0,mix(col,'#ffffff',.65));g.restore()}
+/* v7: soft clumped fringes replace the thin comb shapes */
+const clumps=(list)=>list.map(([rx,c1x,c2x,tx,ty,w])=>lock([rx,-124],[c1x,-108],[c2x,-68],[tx,ty],w,0,.3));
+const frame=()=>pair([[6,-124],[58,-122],[100,-58],[86,34]],15,0,.15);
+BANGS.seethru=()=>[...clumps([[-22,-58,-70,-64,-18,15],[-12,-30,-40,-30,-30,16],[-4,-8,-14,-4,-24,15],[6,18,22,20,-32,16],[18,44,52,48,-22,15],[26,62,74,72,-14,13]]),...frame()];
+BANGS.airy=()=>[...clumps([[-20,-60,-76,-74,-12,16],[-8,-30,-46,-36,-28,17],[0,-2,-10,6,-20,12],[12,34,40,34,-32,17],[24,60,72,66,-18,16]]),...frame()];
+BANGS.wispair=()=>[...clumps([[-24,-62,-80,-80,-8,17],[-8,-34,-50,-44,-34,18],[4,6,-6,-16,-20,11],[14,36,46,50,-30,18]]),...frame()];
 /* ---------- face ---------- */
 const F34=(n,chin,w,fc,j1,j2,n1,n2,n3,my,k=.4)=>({n,chin,w,fc,j1,j2,n1,n2,n3,my,k});
 const FACES={
@@ -757,14 +766,12 @@ function hairFill(g,T,dye,col){
  return gr}
 function angelRing(g,T,clip){
  clipped(g,clip,()=>{
-  const arc=x=>-103+x*x/290;
-  /* glossy band: a row of pointed slivers that follow the skull curve */
-  const flake=(x,w,up,dn)=>{const y=arc(x),m=x*.045;g.beginPath();g.moveTo(x-w,arc(x-w)+1);
-   g.quadraticCurveTo(x-w*.3,y-1,x-m,y-up);g.quadraticCurveTo(x+w*.25,y-1,x+w,arc(x+w)+1);
-   g.quadraticCurveTo(x+w*.3,y+2,x+m,y+dn);g.quadraticCurveTo(x-w*.25,y+2,x-w,arc(x-w)+1);g.fill()};
-  g.fillStyle=T.hi;
-  for(const[x,w,u,d]of[[-70,6,4,9],[-60,7,8,13],[-48,9,6,19],[-36,7,9,11],[-24,5,4,8],[-5,5,4,8],[6,8,7,15],[18,6,5,10],[44,5,4,9],[54,7,6,14],[65,4,3,7]])flake(x,w*1.6,u*.7,d*.85);
- })}
+     const arc=x=>-101+x*x/270,xs=[-78,-66,-55,-43,-31,-19,-7,6,19,31,43,54,66];
+   g.beginPath();xs.forEach((x,i)=>g.lineTo(x,arc(x)-(i%2?6:1)));
+   for(let i=xs.length-1;i>=0;i--)g.lineTo(xs[i]+3,arc(xs[i])+(i%3===1?15:i%2?5:9));
+   g.closePath();g.fillStyle=T.hi;g.globalAlpha=.7;g.fill();g.globalAlpha=1;
+   for(const[x,w]of[[-50,9],[-30,5],[24,4]])ell(g,x,arc(x)+1,w,2.6,'#fff',x*.006);
+  })}
 /* ---------- accessories ---------- */
 function bow(g,x,y,r,rot,col){
  g.save();g.translate(x,y);g.rotate(rot);const ln=mix(col,'#26062a',.65),dk=mix(col,'#5a1060',.34);
