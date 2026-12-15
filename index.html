@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gacha Face Picker v6.7 — Ecchi Manhwa Faces</title>
+<title>Gacha Face Picker v6.9 — Ecchi Manhwa Faces</title>
 <style>
 :root{--bg:#1b1630;--card:#2a2347;--ink:#f3eefc;--mut:#a79cc8;--acc:#ff5fa8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -376,6 +376,83 @@ const STYLES={
  layered:H('Layered Long','choppy','framing','layers'),
  neko:H('Neko Tufts','short','short','bob',{behind:()=>[...both(s=>[sp([s*52,-86],[s*70,-130],[s*80,-156],[s*98,-176],32),sp([s*68,-72],[s*96,-112],[s*108,-122],[s*128,-126],20)])].flat()})
 };
+/* ---------- v6.8 hair and eye pack ---------- */
+const P2=(...a)=>pair(a.slice(0,4),a[4],0,.15);
+Object.assign(BANGS,{
+ eyeveil:()=>[...BANGS.sidepart(),l([-34,-120],[20,-112],[60,-60],[58,48],21),l([-28,-118],[36,-108],[82,-50],[82,62],14)],
+ airy:()=>[...[-52,-30,-8,14,36,56].map((x,i)=>l([x*.4,-124],[x*.85,-106],[x,-68],[x+(i%2?7:-5),-22-(i%3)*6],7,0)),...P2([10,-124],[56,-118],[90,-52],[86,40],13)],
+ mshape:()=>[...P2([2,-124],[30,-122],[62,-72],[64,-14],21),...P2([1,-122],[4,-96],[2,-62],[-2,-16],9),...P2([8,-122],[60,-112],[94,-56],[90,22],14)],
+ openbrow:()=>[...P2([3,-126],[44,-142],[96,-94],[94,8],17),...P2([10,-120],[62,-112],[72,-44],[90,44],6)],
+ cross:()=>[...BANGS.curtain(),l([10,-120],[-4,-84],[2,-30],[24,30],6),l([-2,-118],[14,-90],[8,-50],[-14,-2],5)],
+ piecey:()=>[-64,-42,-18,6,30,52,70].map((x,i)=>l([x*.35,-124],[x*.9,-110],[x*1.08,-64],[x*.96+(i%2?10:-8),i%3?-20:-6],14,0))
+});
+Object.assign(SIDES,{
+ tendril:()=>[...pair([[82,-70],[112,0],[78,90],[104,196]],6),...pair([[86,-50],[96,30],[92,60],[82,120]],4)],
+ hush:()=>[...pair([[82,-82],[118,-30],[82,20],[122,52]],16),...pair([[86,-60],[108,30],[78,80],[112,130]],11)],
+ ribbonlock:()=>[...pair([[84,-78],[130,-10],[62,50],[108,96]],12),...pair([[104,88],[140,130],[80,150],[104,200]],8)],
+ goddess:()=>[...pair([[82,-82],[124,-10],[92,90],[112,230]],17),...pair([[86,-64],[100,20],[72,110],[92,200]],8)]
+});
+Object.assign(BACK,{
+ mermaid:()=>[base(196,100),...pair([[82,-30],[178,60],[52,150],[156,256]],29),...pair([[60,20],[138,110],[28,180],[104,272]],30),...pair([[30,40],[92,120],[-6,190],[50,268]],25),...pair([[92,60],[176,130],[104,170],[182,220]],12)],
+ silkveil:()=>[base(236,110),...pair([[84,-40],[138,60],[126,180],[146,268]],30),...pair([[56,10],[102,110],[86,200],[96,282]],30),...pair([[28,30],[50,130],[38,210],[36,276]],26),...pair([[96,20],[150,110],[150,170],[176,226]],8)],
+ ccurl:()=>[base(104,108),...pair([[82,-40],[140,40],[140,150],[78,160]],30),...pair([[56,10],[96,100],[88,170],[38,164]],24)],
+ feather:()=>[base(150,100),...pair([[82,-40],[134,10],[92,60],[152,100]],20),...pair([[80,30],[130,80],[88,130],[150,172]],21),...pair([[60,50],[110,120],[70,180],[118,232]],23),...pair([[30,40],[56,120],[26,180],[54,240]],22)]
+});
+Object.assign(STYLES,{
+ eyeveil:H('One-Eye Veil','eyeveil','goddess','silkveil'),
+ moonsilk:H('Moonlight Silk','airy','tendril','silkveil'),
+ mermaid:H('Mermaid Waves','mshape','ribbonlock','mermaid'),
+ goddess:H('Queen Goddess Mane','openbrow','goddess','mermaid'),
+ hushcut:H('Hush Cut','airy','hush','feather'),
+ ccurl:H('Heroine C-Curl','seethru','framing','ccurl'),
+ crosslong:H('Crossed Fringe Long','cross','tendril','layers'),
+ jellyfish:H('Jellyfish Cut','blunt','goddess','bob'),
+ himewave:H('Hime Waves','hime','hime','mermaid'),
+ rofanhalf:H('Fantasy Half-Up','mshape','ribbonlock','wavy',{crown:()=>braid([[-94,-54],[-56,-126],[40,-128],[90,-66]],11,9,14),tie:ties([-72,-102,-.6])}),
+ lilytwin:H('Curled Twin Tails','mshape','ribbonlock','nape',{behind:()=>[...tail(-84,-86,-1.15),...tail(84,-86,1.15)],tie:ties([-88,-84,-.7],[88,-84,.7]),tieW:BEHIND}),
+ secretary:H('Loose Office Updo','openbrow','tendril','nape',{top:()=>[bun(-10,-144,42,32,1)],tie:ties([12,-118,1.3]),tieW:CROWN}),
+ knightpony:H('Knight Commander Pony','mshape','goddess','nape',{behind:()=>[...tail(-56,-128,-1.22),...tail(-44,-132,-.8,3)],tie:ties([-58,-126,-.7]),tieW:BEHIND}),
+ twincoil:H('Noble Ringlets','openbrow','tendril','wavy',{front:()=>[...drill(-112,8,-1,190,30,6),...drill(112,8,1,190,30,6)],tie:ties([-106,-2,-.4],[106,-2,.4])}),
+ featherwolf:H('Feather Wolf','piecey','hush','feather'),
+ bunwaves:H('Twin Buns + Waves','airy','tendril','mermaid',{top:()=>[bun(-70,-116,30,28,-1),bun(70,-116,30,28,1)],tie:ties([-58,-96,.7],[58,-96,-.7]),tieW:CROWN}),
+ idolside:H('Starlet Side Tail','piecey','ribbonlock','ccurl',{behind:()=>tail(66,-108,1.15),tie:ties([70,-106,.7]),tieW:BEHIND}),
+ sleekveil:H('Center Part Veil','openbrow','goddess','sleeklong')
+});
+/* ---------- v6.9 modern manhwa pack ---------- */
+Object.assign(BANGS,{
+ leaf:()=>[...P2([3,-124],[44,-134],[72,-78],[98,-22],20),...P2([2,-120],[22,-112],[46,-72],[72,-40],13),...P2([50,-84],[80,-54],[86,-14],[78,26],6)],
+ scurl:()=>[l([-30,-122],[30,-142],[112,-90],[82,-12],27),l([-30,-118],[30,-112],[46,-60],[82,-30],16),l([-34,-120],[-80,-108],[-70,-52],[-92,4],20),l([-28,-120],[-50,-90],[-34,-58],[-60,-36],9)],
+ wispair:()=>[...[-46,-16,14,44].map((x,i)=>l([x*.4,-124],[x*.9,-104],[x*1.1,-62],[x+(i<2?-6:6),-16],5.5,0)),...P2([6,-124],[50,-124],[96,-60],[82,48],12)]
+});
+Object.assign(BACK,{
+ tassel:()=>[base(92,104),...[-1,1].flatMap(k=>[0,1,2].map(i=>lock([k*(76-i*20),-30+i*30],[k*(120-i*22),30],[k*(104-i*24),90],[k*(108-i*30),134],19-i,9)))],
+ scurlback:()=>[base(180,100),...pair([[82,-30],[132,40],[60,120],[124,170]],27),...pair([[108,150],[140,200],[108,238],[80,226]],17),...pair([[56,20],[96,110],[30,170],[76,252]],27),...pair([[28,40],[60,130],[2,190],[34,246]],22)],
+ curtainfall:()=>[base(214,104),...pair([[84,-34],[124,50],[118,150],[104,262]],31),...pair([[52,10],[88,120],[66,210],[54,276]],29)]
+});
+const M=(n,bang,side,back,x)=>H(n,bang,side,back,x);
+const bunTop=(y,r)=>({top:()=>[bun(4,y,r,r*.85,1),l([-18,y+22],[-44,y+20],[-58,y+44],[-54,y+74],6),l([26,y+18],[52,y+24],[60,y+46],[54,y+66],5)],tie:ties([8,y+r*.75,1.3]),tieW:CROWN});
+const clip=(x,y,r)=>({clip:[x,y,r]});
+Object.assign(STYLES,{
+ leafcut:M('Leaf Cut','leaf','framing','layers'),
+ scurl:M('S-Curl Glam','scurl','goddess','scurlback'),
+ tasselbob:M('Tassel Bob','seethru','sideburn','tassel'),
+ buildup:M('Build-up Bang Long','scurl','tendril','curtainfall'),
+ inkfall:M('Sleek Inkfall','wispair','framing','curtainfall'),
+ airylayers:M('Airy Face Layers','wispair','hush','layers'),
+ clawup:M('Claw Clip Updo','leaf','tendril','nape',{behind:()=>[...tail(-30,-118,-.55,3)],...clip(-72,-92,-.7)}),
+ clawhalf:M('Claw Clip Half-Up','wispair','framing','scurlback',clip(-80,-84,-.8)),
+ highmessy:M('High Messy Bun','wispair','tendril','nape',bunTop(-150,42)),
+ ballerina:M('Sleek Ballet Bun','openbrow','tendril','nape',bunTop(-148,30)),
+ lowsleek:M('Sleek Low Pony','leaf','framing','nape',{behind:()=>tail(-70,10,-.9,3),tie:ties([-90,22,-.6]),tieW:BEHIND}),
+ wolfhime:M('Hime Wolf','hime','hime','wolf'),
+ softwolf:M('Soft Wolf Long','leaf','hush','feather'),
+ sbob:M('S-Curl Bob','scurl','flare','flip'),
+ ribbonhalf:M('Ribbon Half-Up','airy','goddess','curtainfall',{tie:ties([-82,-80,-.8],[82,-80,.8])}),
+ sidefall:M('Side-Swept Cascade','scurl','ribbonlock','scurlback')
+});
+function claw(g,x,y,r,col){g.save();g.translate(x,y);g.rotate(r);const ln=mix(col,'#26062a',.65);
+ for(let i=-2;i<=2;i++)ink(g,[[i*9,-4],[i*10,4],[i*10,12],[i*7,18]],7,6,2,ln);
+ const p=P('M-27,0 C-22,-18 22,-18 27,0 C14,-5 -14,-5 -27,0Z');strokeP(g,p,ln,4);fillP(g,p,col);ink(g,[[-16,-8],[-6,-12],[4,-12],[12,-10]],0,3,0,mix(col,'#ffffff',.65));g.restore()}
 /* ---------- face ---------- */
 const F34=(n,chin,w,fc,j1,j2,n1,n2,n3,my,k=.4)=>({n,chin,w,fc,j1,j2,n1,n2,n3,my,k});
 const FACES={
@@ -437,7 +514,18 @@ const EYE_SHAPES={
  hooded:Y('Hooded lid',[-26,3],[-14,-10],[10,-16],[28,-5],[18,10],[-14,14],[13,15],'low',{lash:1.25,flick:2,crease:0,wing:1}),
  sparkle:Y('Starry round',[-22,0],[-20,-30],[17,-31],[24,-3],[23,26],[-20,29],[18,24],'round',{flick:3,lower:1,crease:-6}),
  feline:Y('Angular feline',[-27,7],[-13,-5],[8,-20],[31,-12],[23,5],[-9,15],[13,14],'sharp',{lash:1.35,flick:3,wing:2,crease:-7}),
- downcast:Y('Soft downcast',[-24,-5],[-12,-19],[14,-18],[25,5],[17,19],[-17,21],[14,18],'worried',{lash:1.15,lower:1,crease:-4})};
+ downcast:Y('Soft downcast',[-24,-5],[-12,-19],[14,-18],[25,5],[17,19],[-17,21],[14,18],'worried',{lash:1.15,lower:1,crease:-4}),
+ jewel:Y('Jewel gacha',[-25,1],[-19,-26],[13,-30],[28,-6],[21,21],[-16,25],[16.5,23],'slimarch',{lash:1.3,flick:3,lower:1,crease:-6,wing:1,halo:1}),
+ heroine:Y('Webtoon heroine',[-25,2],[-18,-24],[12,-27],[28,-8],[19,19],[-14,23],[15,21],'elegant',{lash:1.2,flick:3,lower:1,crease:-6,halo:1}),
+ peach:Y('Peach blossom',[-27,4],[-16,-18],[12,-20],[29,-9],[20,15],[-12,19],[14,18],'soft',{lash:1.25,flick:3,lower:1,crease:-7,wing:1}),
+ phoenix:Y('Phoenix eyes',[-28,8],[-16,-12],[8,-22],[32,-19],[20,7],[-10,15],[12,14],'sharp',{lash:1.4,flick:3,wing:2,crease:-7}),
+ melting:Y('Melting droop',[-25,-4],[-18,-21],[12,-19],[28,11],[18,21],[-18,21],[15,19],'pleading',{lash:1.25,flick:3,lower:1,crease:-7}),
+ queen:Y('Queen half-lid',[-27,4],[-14,-11],[10,-13],[30,-10],[19,13],[-12,17],[13.5,16],'arch',{lash:1.45,flick:3,lower:1,crease:-8,wing:2}),
+ crystal:Y('Crystal wide',[-23,0],[-21,-31],[17,-33],[25,-5],[23,24],[-20,28],[17,24],'thin',{lash:1.1,flick:3,lower:1,crease:-5,halo:1}),
+ noble:Y('Noble narrow',[-28,3],[-15,-15],[10,-17],[29,-8],[19,11],[-12,14],[12,15],'straight',{lash:1.3,flick:2,crease:-5,wing:1}),
+ siren:Y('Siren lidded',[-28,6],[-15,-13],[9,-18],[31,-12],[20,14],[-10,18],[13,16],'elegant',{lash:1.4,flick:3,lower:1,crease:-9,wing:2}),
+ innocent:Y('Clear round almond',[-25,1],[-18,-25],[13,-26],[26,-2],[20,20],[-15,23],[15.5,21],'round',{lash:1.05,flick:2,crease:-5,halo:1})
+};
 const BROWS={soft:[[-19,-35],[-8,-43],[9,-45],[23,-36],4],straight:[[-20,-34],[-6,-37],[8,-39],[25,-39],4.2],angry:[[-20,-28],[-9,-34],[8,-43],[25,-44],4.6],
  worried:[[-19,-44],[-8,-41],[8,-36],[23,-33],3.8],arch:[[-20,-34],[-6,-43],[12,-51],[27,-36],3.6],thick:[[-20,-35],[-8,-43],[8,-45],[24,-37],7.5],thin:[[-17,-38],[-7,-45],[8,-46],[21,-39],2.4],
  round:[[-19,-35],[-8,-47],[10,-48],[24,-35],3.6],tiny:[[-12,-38],[-5,-42],[5,-43],[13,-39],4.6],sharp:[[-20,-30],[-8,-36],[10,-46],[26,-50],4.4],
@@ -490,9 +578,12 @@ function drawEye(g,s,S,E,T,X,sk){
    else if(pu==='ring'){g.strokeStyle=dk;g.lineWidth=2.4;g.beginPath();g.ellipse(x,py,rx*.52,ry*.52,0,0,TAU);g.stroke();ell(g,x,py,rx*.22,ry*.24,dk)}
    else if(pu==='star'){g.fillStyle=dk;g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?.32:.74;g.lineTo(x+Math.cos(a)*rx*r,py+Math.sin(a)*rx*r)}g.fill()}
    else if(pu==='heart'){const r=rx*.62;fillP(g,`M${x},${py+r} C${x-r*1.5},${py} ${x-r*.8},${py-r*1.15} ${x},${py-r*.35} C${x+r*.8},${py-r*1.15} ${x+r*1.5},${py} ${x},${py+r}Z`,mix(col,'#c4004a',.7))}
-   else if(pu==='spiral'){g.strokeStyle=dk;g.lineWidth=2;g.beginPath();for(let t=0;t<17;t+=.25){g.lineTo(x+Math.cos(t)*rx*t/19,py+Math.sin(t)*ry*t/19)}g.stroke()}
+   else if(pu==='diamond')fillP(g,`M${x},${py-ry*.55} L${x+rx*.34},${py} L${x},${py+ry*.55} L${x-rx*.34},${py}Z`,dk);
+    else if(pu==='flower'){for(let i=0;i<5;i++){const a=i*TAU/5-Math.PI/2;ell(g,x+Math.cos(a)*rx*.3,py+Math.sin(a)*ry*.3,rx*.22,ry*.2,dk)}ell(g,x,py,rx*.14,ry*.13,lt)}
+    else if(pu==='spiral'){g.strokeStyle=dk;g.lineWidth=2;g.beginPath();for(let t=0;t<17;t+=.25){g.lineTo(x+Math.cos(t)*rx*t/19,py+Math.sin(t)*ry*t/19)}g.stroke()}
   });
   strokeP(g,iris,dk,2);
+   if(S.halo){g.strokeStyle=lt;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y+ry*.05,rx*.66,ry*.66,0,0,TAU);g.stroke()}
   /* eyelid shadow across sclera and iris */
   g.globalAlpha=.34;const d=11*E.h,q=up.map(p=>[p[0],p[1]+d]);
   fillP(g,`M${pt([up[0][0],up[0][1]-30])} L${pt(up[0])} C${pt(q[1])} ${pt(q[2])} ${pt(up[3])} L${pt([up[3][0],up[3][1]-34])}Z`,'#4a2a78');g.globalAlpha=1;
@@ -501,7 +592,8 @@ function drawEye(g,s,S,E,T,X,sk){
   const spark=(a,b,r)=>fillP(g,`M${a},${b-r} Q${a+r*.16},${b-r*.16} ${a+r},${b} Q${a+r*.16},${b+r*.16} ${a},${b+r} Q${a-r*.16},${b+r*.16} ${a-r},${b} Q${a-r*.16},${b-r*.16} ${a},${b-r}Z`,'#fff');
   if(hl!=='none'){
    const hx=x-rx*.42,hy=y-ry*.34;
-   if(hl==='star')spark(hx,hy,rx*.62);else if(hl==='heart'){const r=rx*.36;fillP(g,`M${hx},${hy+r} C${hx-r*1.5},${hy} ${hx-r*.8},${hy-r*1.15} ${hx},${hy-r*.35} C${hx+r*.8},${hy-r*1.15} ${hx+r*1.5},${hy} ${hx},${hy+r}Z`,'#fff')}
+   if(hl==='gloss'){ell(g,x-rx*.3,y-ry*.42,rx*.5,ry*.22,'#fff',-.35);ell(g,x+rx*.3,y+ry*.62,rx*.4,ry*.09,'#fff',-.2)}
+    else if(hl==='star')spark(hx,hy,rx*.62);else if(hl==='heart'){const r=rx*.36;fillP(g,`M${hx},${hy+r} C${hx-r*1.5},${hy} ${hx-r*.8},${hy-r*1.15} ${hx},${hy-r*.35} C${hx+r*.8},${hy-r*1.15} ${hx+r*1.5},${hy} ${hx},${hy+r}Z`,'#fff')}
    else ell(g,hx,hy,rx*.34,ry*.23,'#fff',-.5);
    ell(g,x+rx*.46,y+ry*.34,rx*.15,rx*.15,'#fff');
    ell(g,x+rx*.24,y+ry*.54,rx*.08,rx*.08,'#fff');
@@ -722,7 +814,7 @@ function draw(ctx,spec,x,y,scale,expr='idle',facing=1,part='all'){
  const marks=[].concat(F.mark||[]).filter(Boolean).concat(extraMarks),accs=[].concat(F.acc||[]).filter(Boolean),dye=Hs.dye||'solid';
  const blushType=['hit','hurt','stunned','ko','flirt'].includes(expr)?'heavy':(expr==='idle'||expr==='neutral')?(F.blush==='none'?'soft':F.blush||'soft'):F.blush||'soft';
  g.save();g.translate(x,y);g.scale(scale*facing,scale);g.lineCap='round';g.lineJoin='round';
- const fill=hairFill(g,T,dye,T.base),backFill=hairFill(g,T,dye,T.back);
+ const fill=hairFill(g,T,dye,T.base),backFill=dye==='inner'?mix(T.hi,'#ff5fa8',.6):hairFill(g,T,dye,T.back);
  const BT={...T,shadeFill:mix(T.shade,T.line,.12)};
  if(dye==='ombre'||dye==='tips'){T.shadeFill='rgba(60,20,90,.30)';BT.shadeFill='rgba(40,10,70,.36)'}
  /* 1 back layer */
@@ -792,7 +884,8 @@ function draw(ctx,spec,x,y,scale,expr='idle',facing=1,part='all'){
  if(style.front){g.save();if(style.frontShift)g.translate(...style.frontShift);paint(g,using(FRONT,style.front),fill,T,{rim:true});g.restore()}
  if(style.top)paint(g,using(CROWN,style.top),fill,T,{rim:true});
  if(style.tie)for(const t of style.tie)bow(g,(style.tieW||FRONT)([t.x,t.y])[0],t.y,1,t.r>1?0:t.r,C.accent||'#ff5fa8');
- if(style.ahoge||accs.includes('ahoge'))using(CROWN,()=>ahoge(g,T,fill));
+ if(style.clip)claw(g,...style.clip,C.accent||'#ff5fa8');
+  if(style.ahoge||accs.includes('ahoge'))using(CROWN,()=>ahoge(g,T,fill));
  drawAccessories(g,accs,T,C.accent||'#ff5fa8',fill);
  g.restore();
 }
@@ -902,7 +995,23 @@ const PRESETS=[
  P('Street Racer','Age 24 · Sharp eyes, crooked grin',f('duchess','crooked','line','none',{lip:'#e0507a',brows:'sharp'}),e('feline',{lash:1.3,wing:2}),'courtponytail','black','#d83c40'),
  P('Gym Champion','Age 28 · Athletic jaw, fierce stare',f('warrior','squareshout','sharp','heavy',{lip:'#b8607a',brows:'sharp'}),e('fox',{pupil:'slit',lash:1.25}),'braidedhalo','purple','#cc5ae7'),
  P('Tattoo Artist','Age 26 · Soft gaze, fang smirk',f('webtoon','fanggrin','button','soft',{lip:'#c98a8a',brows:'elegant'}),e('doe',{hl:'dbl',lower:1}),'braidloop','rosegold','#4dd5be'),
- P('Late-Night Neighbor','Age 32 · Relaxed eyes, soft pout',f('graceful','fullpout','shade','soft',{lip:'#d6204a',mark:'mole'}),e('downcast',{lid:.18,lash:1.15}),'featherlob','wine','#d9a441')
+ P('Late-Night Neighbor','Age 32 · Relaxed eyes, soft pout',f('graceful','fullpout','shade','soft',{lip:'#d6204a',mark:'mole'}),e('downcast',{lid:.18,lash:1.15}),'featherlob','wine','#d9a441'),
+  P('Contract Duchess','Age 27 · Jewel eyes, mermaid waves',f('elegant','smallsmile','shade','soft',{lip:'#c8305c',brows:'elegant'}),e('jewel',{hl:'gloss'}),'mermaid','platinum','#d83c40'),
+  P('Moonlit Empress','Age 31 · Regal half-lids',f('graceful','smirk','sharp','none',{lip:'#8e1f3f',brows:'slimarch'}),e('queen',{shadow:'#8a2e4a'}),'goddess','silver','#cc5ae7'),
+  P('Office Heroine','Age 26 · Clear eyes, hush cut',f('webtoon','softopen','button','soft',{lip:'#e0507a'}),e('heroine',{hl:'dbl'}),'hushcut','brown','#c47a28'),
+  P('Secret Secretary','Age 29 · Glasses, loose updo',f('model','bite','shade','soft',{lip:'#b8607a',acc:'glasses2'}),e('peach'),'secretary','black','#8c58e0'),
+  P('Knight Commander','Age 28 · Phoenix eyes, high pony',f('sharp','flat','sharp','none',{lip:'#b8607a'}),e('phoenix',{iris:'diamond'}),'knightpony','red','#eab22c'),
+  P('Saintess','Age 24 · Crystal eyes, moon silk',f('oval','smile','button','soft',{lip:'#e87c84'}),e('crystal',{pupil:'flower',hl:'gloss'}),'moonsilk','pearl','#4a8ad0'),
+  P('Upstairs Neighbor','Age 30 · Melting eyes, C-curl',f('matron','fullsmile','dot','soft',{lip:'#e0507a',mark:'mole'}),e('melting',{hl:'shine'}),'ccurl','wine','#d9a441'),
+  P('Veiled Sorceress','Age 33 · One eye hidden',f('siren','sultry','sharp','none',{lip:'#6e2a5c'}),e('siren',{shadow:'#7a4a8a',pupil:'diamond'}),'eyeveil','indigo','#4dd5be'),
+  P('Rose Heiress','Age 25 · Noble ringlets',f('heiress','smirk','line','soft',{lip:'#d6204a'}),e('noble',{hl:'gloss'}),'twincoil','rosegold','#d4546e'),
+  P('Campus Senior','Age 23 · Fresh, crossed fringe',f('tapered','dimple','button','soft'),e('innocent',{hl:'dbl'}),'crosslong','ash','#3cae74'),
+  P('Art Director','Age 29 · Leaf cut, calm gaze',f('model','smallsmile','shade','none',{lip:'#b8607a'}),e('noble'),'leafcut','ash','#6e7088'),
+  P('Gala Hostess','Age 30 · S-curl glamour',f('villainess','sultry','sharp','soft',{lip:'#c8305c',mark:'mole'}),e('siren',{hl:'gloss'}),'scurl','wine','#d9a441'),
+  P('Grad Student','Age 25 · Claw clip, soft eyes',f('webtoon','softopen','button','soft',{lip:'#e0507a'}),e('heroine'),'clawup','brown','#c47a28'),
+  P('Florist','Age 27 · Tassel bob',f('soft','dimple','dot','soft',{lip:'#e87c84'}),e('innocent',{hl:'dbl'}),'tasselbob','rosegold','#3cae74'),
+  P('Prima Ballerina','Age 24 · Sleek bun',f('elegant','flat','shade','soft',{lip:'#c98a8a'}),e('jewel'),'ballerina','black','#4a8ad0'),
+  P('Lead Guitarist','Age 26 · Hime wolf',f('sharp','fang','line','soft',{lip:'#a82c68'}),e('phoenix',{shadow:'#2a2236'}),'wolfhime','purple','#cc5ae7')
 ];
 const state={face:null,eyes:null,hair:{style:'ahoge',bangs:'auto',sides:'auto',dye:'solid'},colors:{skin:SKINS[1],hair:'pink',eye:'#4a8ad0',accent:TRIMS[0]},
  name:'',expr:'idle',tab:'faces',zoom:'full'};
@@ -959,9 +1068,9 @@ swatches('trim',TRIMS,'accent',v=>v);
 /* ---- fine tune ---- */
 const keys=o=>Object.keys(o),opt=(a,names={})=>a.map(v=>[v,names[v]||(v===''?'none':v)]);
 const OPT=[
- ['Hairstyle','hair.style',keys(G.STYLES).map(k=>[k,G.STYLES[k].n])],['Bangs','hair.bangs',opt(['auto',...keys(G.BANGS)])],['Side locks','hair.sides',opt(['auto',...keys(G.SIDES)])],['Back hair','hair.back',opt(['auto',...keys(G.BACK)])],['Hair dye','hair.dye',opt(['solid','ombre','tips','streak','two-tone'],{'two-tone':'two-tone split'})],
+ ['Hairstyle','hair.style',keys(G.STYLES).map(k=>[k,G.STYLES[k].n])],['Bangs','hair.bangs',opt(['auto',...keys(G.BANGS)])],['Side locks','hair.sides',opt(['auto',...keys(G.SIDES)])],['Back hair','hair.back',opt(['auto',...keys(G.BACK)])],['Hair dye','hair.dye',opt(['solid','inner','ombre','tips','streak','two-tone'],{'two-tone':'two-tone split'})],
  ['Face shape','face.shape',keys(G.FACES).map(k=>[k,G.FACES[k].n])],['Eye shape','eyes.shape',keys(G.EYE_SHAPES).map(k=>[k,G.EYE_SHAPES[k].n])],['Eye type','eyes.type',opt(['open','happy','closed','wink','dot'])],['Iris','eyes.iris',opt(['oval','round','diamond'])],
- ['Pupil','eyes.pupil',opt(['auto','round','slit','star','heart','ring','spiral','none'])],['Eye shine','eyes.hl',opt(['std','dbl','shine','star','heart','none'],{std:'2 sparkles',dbl:'3 sparkles'})],['Lower lashes','eyes.lower',[[0,'shape default'],[1,'on']]],['Winged liner','eyes.wing',[['','shape default'],[0,'none'],[1,'soft wing'],[2,'long wing']]],
+ ['Pupil','eyes.pupil',opt(['auto','round','slit','star','heart','ring','spiral','diamond','flower','none'])],['Eye shine','eyes.hl',opt(['std','dbl','shine','gloss','star','heart','none'],{std:'2 sparkles',dbl:'3 sparkles'})],['Lower lashes','eyes.lower',[[0,'shape default'],[1,'on']]],['Winged liner','eyes.wing',[['','shape default'],[0,'none'],[1,'soft wing'],[2,'long wing']]],
  ['Eye shadow','eyes.shadow',[['','none'],['#ff7aa8','rose'],['#8a6aff','violet'],['#4aa8ff','ice'],['#ffb040','amber'],['#2a2236','smoky'],['#b5753a','bronze'],['#8a2e4a','wine'],['#d9a441','gold'],['#7a4a8a','plum']]],
  ['Brows','face.brows',opt(['auto',...keys(G.BROWS),'none'])],['Nose','face.nose',G.NOSES],['Mouth','face.mouth',G.MOUTHS],
  ['Idle mouth','face.idleMouth',[['','sultry default'],...G.MOUTHS]],['Attack mouth','face.attackMouth',[['','shout default'],...G.MOUTHS]],['Hit mouth','face.hitMouth',[['','gasp default'],...G.MOUTHS]],
@@ -1004,13 +1113,13 @@ $('zm').onclick=()=>{state.zoom=state.zoom==='face'?'full':'face';drawBig()};
 const pick=a=>a[Math.random()*a.length|0],rr=(a,b)=>+(a+Math.random()*(b-a)).toFixed(2),chance=p=>Math.random()<p;
 function randomMix(forceMature){
  const mature=forceMature||chance(.4);
- const MSTY=['glamwave','silkpart','chicbob','execbun','chignon','sweptpony','wavycurtain','siren','regalhime','elegant','curtain','straight','classic','halfup','lowbun','lowpony','wavy','fishtail','topbun','wolf','sleekbun','lob','beachlob','drills','hime','braidbun','butterfly','cloudcurl','ribbonpony','asymbob','manhwalong','waterfall','braidpony','frenchcrown','curlyupdo','romancecascade','braidloop','braidedhalo','ribbonchignon','featherlob','courtponytail'];
+ const MSTY=['leafcut','scurl','tasselbob','buildup','inkfall','airylayers','clawup','clawhalf','highmessy','ballerina','lowsleek','wolfhime','softwolf','sbob','ribbonhalf','sidefall','eyeveil','moonsilk','mermaid','goddess','hushcut','ccurl','crosslong','himewave','rofanhalf','secretary','knightpony','twincoil','featherwolf','sleekveil','glamwave','silkpart','chicbob','execbun','chignon','sweptpony','wavycurtain','siren','regalhime','elegant','curtain','straight','classic','halfup','lowbun','lowpony','wavy','fishtail','topbun','wolf','sleekbun','lob','beachlob','drills','hime','braidbun','butterfly','cloudcurl','ribbonpony','asymbob','manhwalong','waterfall','braidpony','frenchcrown','curlyupdo','romancecascade','braidloop','braidedhalo','ribbonchignon','featherlob','courtponytail'];
  return{face:f(pick(mature?['elegant','model','siren','graceful','matron','mature','sharp','square','longface','diamond','tapered','oval','webtoon','heiress','villainess','duchess','warrior']:['round','soft','vline','chubby','oval','roundchin','heart','petite','softsq','tapered']),
    pick(mature?['smile','fullsmile','fullsmile','sultry','sultry','smirk','parted','cat','flat','fullpout','smallsmile','dimple','kiss','bite']:['smile','grin','cat','ah','fang','pout','kitty','smirk','teeth','o','tongue','smallsmile','bigsmile','toothy','dimple','blep','vampire','laugh','tiny','cheshire']),
    pick(mature?['line','wedge','shade','sharp']:['dot','dot','line','button','tiny','shade','cat']),pick(['soft','soft','none',mature?'none':'lines']),
    {lip:chance(mature?.95:.2)?pick(mature?['#e0507a','#c8305c','#a82c68','#8e1f3f','#c98a8a','#6e2a5c','#d6204a','#b8607a']:['#e87c84','#e0507a','#c8305c','#a82c68']):null,mark:chance(mature?.4:.25)?pick(mature?['mole','tear']:['mole','freckle','star','heart','bandaid']):'',acc:chance(mature?.12:.2)?pick(mature?['glasses2','flower','pin']:['glasses','glasses2','ribbon','pin','headband','ears']):'',brows:mature?pick(['auto','slimarch','elegant','arch']):'auto'}),
-  eyes:e(pick(mature?['mature','sultry','almond','cool','tareme','smug','femme','serene','regal','dreamy','vixen','manhwa','fox','monolid','hooded','downcast']:Object.keys(G.EYE_SHAPES)),{hl:pick(['std','dbl','dbl','shine']),iris:pick(['oval','oval','round','diamond']),shadow:chance(mature?.5:.2)?pick(mature?['#ff7aa8','#8a6aff','#b5753a','#8a2e4a','#d9a441','#7a4a8a','#2a2236']:['#ff7aa8','#8a6aff','#4aa8ff']):'',tilt:rr(-.05,.05),lid:chance(.15)?rr(.1,.25):0,lash:mature?rr(1.05,1.35):1,lower:mature?1:0}),
-  hair:{style:pick(mature?MSTY:Object.keys(G.STYLES).filter(k=>!['buzz','mohawk','afro'].includes(k))),bangs:'auto',sides:'auto',dye:chance(.2)?pick(['ombre','tips','streak','two-tone']):'solid'},
+  eyes:e(pick(mature?['jewel','heroine','peach','phoenix','melting','queen','crystal','noble','siren','innocent','mature','sultry','almond','cool','tareme','smug','femme','serene','regal','dreamy','vixen','manhwa','fox','monolid','hooded','downcast']:Object.keys(G.EYE_SHAPES)),{hl:pick(['std','dbl','dbl','shine','gloss']),iris:pick(['oval','oval','round','diamond']),shadow:chance(mature?.5:.2)?pick(mature?['#ff7aa8','#8a6aff','#b5753a','#8a2e4a','#d9a441','#7a4a8a','#2a2236']:['#ff7aa8','#8a6aff','#4aa8ff']):'',tilt:rr(-.05,.05),lid:chance(.15)?rr(.1,.25):0,lash:mature?rr(1.05,1.35):1,lower:mature?1:0}),
+  hair:{style:pick(mature?MSTY:Object.keys(G.STYLES).filter(k=>!['buzz','mohawk','afro'].includes(k))),bangs:'auto',sides:'auto',dye:chance(.2)?pick(['inner','ombre','tips','streak','two-tone']):'solid'},
   hc:pick(Object.keys(G.HAIR_PRESETS)),ec:pick(EYE_COLORS)}}
 $('rndface').onclick=()=>{const m=randomMix();state.face=m.face;state.eyes=m.eyes;state.colors={...state.colors,skin:pick(SKINS),eye:m.ec};state.name='Face mix';refresh()};
 $('rndhair').onclick=()=>{const m=randomMix();state.hair=m.hair;state.colors={...state.colors,hair:m.hc};state.name='Hair mix';refresh('hair')};
